@@ -10,4 +10,4 @@ Allow: /images/
 Disallow: /admin.html
 
 # Sitemap
-Sitemap: https://your-domain.com/sitemap.xml # ⚠️ UPDATE WITH REAL DOMAIN
+Sitemap: https://romasimf1.github.io/NetworkSupportPHL/sitemap.xml # ✅ PRODUCTION URL

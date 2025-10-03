@@ -26,9 +26,9 @@ A modern, responsive website for Network Support services in Philadelphia with b
 
 ## 🚀 Live Demo
 
-**View the live website:** [https://YOUR_USERNAME.github.io/NetworkSupportPHL](https://YOUR_USERNAME.github.io/NetworkSupportPHL)
+**View the live website:** [https://romasimf1.github.io/NetworkSupportPHL](https://romasimf1.github.io/NetworkSupportPHL)
 
-*Replace `YOUR_USERNAME` with your actual GitHub username*
+*Hosted on GitHub Pages - Professional Network Support Philadelphia Website*
 
 ## Setup Instructions
 
@@ -44,7 +44,7 @@ A modern, responsive website for Network Support services in Philadelphia with b
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/NetworkSupportPHL.git
+git clone https://github.com/romasimf1/NetworkSupportPHL.git
 cd NetworkSupportPHL
 
 # Start local server
