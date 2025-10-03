@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Allow all content
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Disallow admin areas
+Disallow: /admin.html
+
+# Sitemap
+Sitemap: https://your-domain.com/sitemap.xml # ⚠️ UPDATE WITH REAL DOMAIN

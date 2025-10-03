@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Network Support Philadelphia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            background: linear-gradient(45deg, #007bff, #28a745);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+        }
+
+        .admin-card h3 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-card h3 i {
+            color: #007bff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .portfolio-item-admin {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-item-admin:hover {
+            border-color: #007bff;
+            background: #f0f8ff;
+        }
+
+        .portfolio-item-admin i {
+            font-size: 2rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .message-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #007bff;
+        }
+
+        .message-item h4 {
+            margin: 0 0 5px 0;
+            color: #1a1a1a;
+        }
+
+        .message-item p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .message-date {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-lock"></i> Admin Access</h3>
+            <input type="password" id="adminPassword" placeholder="Enter admin password" onkeypress="checkPassword(event)">
+            <div>
+                <button class="btn btn-primary" onclick="authenticate()">Login</button>
+                <button class="btn" onclick="goBack()">Back to Site</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" style="display: none;">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+                <p>Manage your Network Support Philadelphia website</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+                <button class="tab-btn" onclick="showTab('chat')">Live Chat</button>
+                <button class="tab-btn" onclick="showTab('leads')">Quiz Leads</button>
+                <button class="tab-btn" onclick="showTab('messages')">Messages</button>
+                <button class="tab-btn" onclick="showTab('content')">Content</button>
+                <button class="tab-btn" onclick="showTab('portfolio')">Portfolio</button>
+                <button class="tab-btn" onclick="showTab('settings')">Settings</button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-chart-line"></i> Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalVisits">0</div>
+                                <div class="stat-label">Total Visits</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalMessages">0</div>
+                                <div class="stat-label">Messages</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalBookings">0</div>
+                                <div class="stat-label">Bookings</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="conversionRate">0%</div>
+                                <div class="stat-label">Conversion</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                        <div id="recentActivity">
+                            <p>No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chat" class="tab-content">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-comments"></i> Live Chat</h3>
+                        <div class="chat-messages-admin" id="chatMessagesAdmin">
+                            <p>Loading chat messages...</p>
+                        </div>
+                        <div class="chat-input-admin">
+                            <input type="text" id="adminChatInput" placeholder="Type your response..." onkeypress="handleAdminChatKeyPress(event)">
+                            <button onclick="sendAdminResponse()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-users"></i> Chat Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalChatMessages">0</div>
+                                <div class="stat-label">Total Messages</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="unreadChatMessages">0</div>
+                                <div class="stat-label">Unread</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="activeConversations">0</div>
+                                <div class="stat-label">Active Chats</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="responseTime">0m</div>
+                                <div class="stat-label">Avg Response</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Leads Tab -->
+            <div id="leads" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-user-check"></i> Quiz Leads</h3>
+                    <p>Qualified leads from the chat quiz system</p>
+                    <div class="leads-list" id="leadsList">
+                        <p>Loading leads...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="content" class="tab-content">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-edit"></i> Hero Section</h3>
+                        <form id="heroForm">
+                            <div class="form-group">
+                                <label for="heroTitle">Title (EN)</label>
+                                <input type="text" id="heroTitle" value="Professional Network Support in Philadelphia">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroSubtitle">Subtitle (EN)</label>
+                                <textarea id="heroSubtitle">10+ years of experience in IT services, computer repair, and network solutions</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="heroTitleRu">Title (RU)</label>
+                                <input type="text" id="heroTitleRu" value="Профессиональная сеть поддержки в Филадельфии">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroSubtitleRu">Subtitle (RU)</label>
+                                <textarea id="heroSubtitleRu">10+ лет опыта в IT услугах, ремонте компьютеров и сетевых решениях</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Hero</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-phone"></i> Contact Info</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactPhone">Phone</label>
+                                <input type="tel" id="contactPhone" placeholder="Your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" placeholder="your-email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactHours">Hours</label>
+                                <input type="text" id="contactHours" value="Mon-Sun: 9AM-9PM EST">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Contact</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab -->
+            <div id="portfolio" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-images"></i> Portfolio Images</h3>
+                    <p>Upload images to replace the placeholder portfolio items. Images will be stored locally.</p>
+                    <div class="portfolio-grid">
+                        <div class="portfolio-item-admin" onclick="uploadImage(1)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 1</p>
+                        </div>
+                        <div class="portfolio-item-admin" onclick="uploadImage(2)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 2</p>
+                        </div>
+                        <div class="portfolio-item-admin" onclick="uploadImage(3)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 3</p>
+                        </div>
+                        <div class="portfolio-item-admin" onclick="uploadImage(4)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 4</p>
+                        </div>
+                        <div class="portfolio-item-admin" onclick="uploadImage(5)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 5</p>
+                        </div>
+                        <div class="portfolio-item-admin" onclick="uploadImage(6)">
+                            <i class="fas fa-plus"></i>
+                            <p>Project 6</p>
+                        </div>
+                    </div>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    <button class="btn btn-success" style="margin-top: 20px;">
+                        <i class="fas fa-upload"></i> Upload Images
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messages" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-envelope"></i> Contact Messages</h3>
+                    <div class="message-list" id="messageList">
+                        <p>No messages yet. Messages from the contact form will appear here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-google"></i> Google Analytics</h3>
+                        <form id="analyticsForm">
+                            <div class="form-group">
+                                <label for="gaId">Google Analytics ID</label>
+                                <input type="text" id="gaId" placeholder="GA-MEASUREMENT-ID" value="GA_MEASUREMENT_ID">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Analytics</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-envelope"></i> Email Settings</h3>
+                        <form id="emailForm">
+                            <div class="form-group">
+                                <label for="emailjsService">EmailJS Service ID</label>
+                                <input type="text" id="emailjsService" placeholder="Your EmailJS Service ID">
+                            </div>
+                            <div class="form-group">
+                                <label for="emailjsTemplate">EmailJS Template ID</label>
+                                <input type="text" id="emailjsTemplate" placeholder="Your EmailJS Template ID">
+                            </div>
+                            <div class="form-group">
+                                <label for="emailjsPublic">EmailJS Public Key</label>
+                                <input type="text" id="emailjsPublic" placeholder="Your EmailJS Public Key">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Email Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // WARNING: This is demo authentication only!
+        // In production, implement proper server-side authentication
+        // Consider using JWT tokens, OAuth, or secure session management
+        const ADMIN_PASSWORD = 'admin123'; // Временный пароль для тестирования
+        let isAuthenticated = false;
+
+        function checkPassword(event) {
+            if (event.key === 'Enter') {
+                authenticate();
+            }
+        }
+
+        function authenticate() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                isAuthenticated = true;
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadAdminData();
+                loadChatData();
+                loadLeadsData();
+            } else {
+                alert('Incorrect password');
+            }
+        }
+
+        // Chat functions
+        function loadChatData() {
+            // Load chat messages from parent window's localStorage
+            try {
+                const chatMessages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+
+                const chatContainer = document.getElementById('chatMessagesAdmin');
+                chatContainer.innerHTML = '';
+
+                if (chatMessages.length === 0) {
+                    chatContainer.innerHTML = '<p>No chat messages yet.</p>';
+                    return;
+                }
+
+                chatMessages.forEach(message => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `chat-message-admin ${message.sender}`;
+                    messageDiv.innerHTML = `
+                        <div class="message-header">
+                            ${message.sender === 'user' ? 'User' : 'Admin'} • ${formatChatTime(message.timestamp)}
+                        </div>
+                        <div class="message-content">${message.message}</div>
+                    `;
+                    chatContainer.appendChild(messageDiv);
+                });
+
+                // Update statistics
+                updateChatStatistics(chatMessages);
+
+                // Scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            } catch (e) {
+                console.error('Error loading chat data:', e);
+                document.getElementById('chatMessagesAdmin').innerHTML = '<p>Error loading chat messages.</p>';
+            }
+        }
+
+        function loadLeadsData() {
+            try {
+                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                const leads = messages.filter(msg => msg.type === 'quiz');
+
+                const leadsContainer = document.getElementById('leadsList');
+                leadsContainer.innerHTML = '';
+
+                if (leads.length === 0) {
+                    leadsContainer.innerHTML = '<p>No quiz leads yet.</p>';
+                    return;
+                }
+
+                leads.forEach(lead => {
+                    const leadDiv = document.createElement('div');
+                    leadDiv.className = 'lead-item';
+                    leadDiv.innerHTML = `
+                        <div class="lead-header">
+                            <h4>${lead.name}</h4>
+                            <span class="lead-date">${formatChatTime(lead.timestamp)}</span>
+                        </div>
+                        <div class="lead-details">
+                            <p><strong>Service:</strong> ${lead.service}</p>
+                            <div class="lead-message">${lead.message.replace(/\n/g, '<br>')}</div>
+                        </div>
+                        <div class="lead-actions">
+                            <button class="btn btn-primary" onclick="contactLead('${lead.email}')">
+                                <i class="fas fa-phone"></i> Contact
+                            </button>
+                        </div>
+                    `;
+                    leadsContainer.appendChild(leadDiv);
+                });
+            } catch (e) {
+                console.error('Error loading leads:', e);
+                document.getElementById('leadsList').innerHTML = '<p>Error loading leads.</p>';
+            }
+        }
+
+        function contactLead(email) {
+            alert(`Contact lead: ${email}\n\nUse your preferred contact method to reach out to this qualified lead!`);
+        }
+
+        function formatChatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)} min ago`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)} hour ago`;
+            return date.toLocaleDateString();
+        }
+
+        function updateChatStatistics(messages) {
+            const totalMessages = messages.length;
+            const unreadMessages = messages.filter(msg => msg.sender === 'user' && !msg.read).length;
+            const activeConversations = messages.length > 0 ? 1 : 0;
+
+            document.getElementById('totalChatMessages').textContent = totalMessages;
+            document.getElementById('unreadChatMessages').textContent = unreadMessages;
+            document.getElementById('activeConversations').textContent = activeConversations;
+        }
+
+        function handleAdminChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendAdminResponse();
+            }
+        }
+
+        function sendAdminResponse() {
+            const input = document.getElementById('adminChatInput');
+            const message = input.value.trim();
+
+            if (message) {
+                // Add message to chat
+                const messageData = {
+                    id: Date.now(),
+                    sender: 'admin',
+                    message: message,
+                    timestamp: new Date().toISOString(),
+                    read: true
+                };
+
+                // Save to localStorage (simulating cross-window communication)
+                const chatMessages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+                chatMessages.push(messageData);
+                localStorage.setItem('chatMessages', JSON.stringify(chatMessages));
+
+                // Update UI
+                loadChatData();
+
+                // Clear input
+                input.value = '';
+
+                // Show notification in main window (if possible)
+                try {
+                    // This would work if we had access to parent window
+                    // For demo purposes, we'll just update our view
+                    console.log('Admin response sent:', message);
+                } catch (e) {
+                    console.log('Response sent (demo mode)');
+                }
+            }
+        }
+
+        // Auto-refresh chat every 5 seconds when chat tab is active
+        let chatRefreshInterval;
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Handle different tabs
+            if (tabName === 'chat') {
+                loadChatData();
+                chatRefreshInterval = setInterval(loadChatData, 5000);
+            } else if (tabName === 'leads') {
+                loadLeadsData();
+            } else {
+                if (chatRefreshInterval) {
+                    clearInterval(chatRefreshInterval);
+                }
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function loadAdminData() {
+            // Load data from localStorage or API
+            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const chatMessages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+
+            // Filter quiz leads
+            const quizLeads = messages.filter(msg => msg.type === 'quiz');
+
+            // Update statistics
+            document.getElementById('totalMessages').textContent = messages.length;
+            document.getElementById('totalBookings').textContent = bookings.length;
+
+            // Update dashboard with quiz leads count
+            const totalVisits = document.getElementById('totalVisits');
+            if (totalVisits) {
+                totalVisits.textContent = quizLeads.length + chatMessages.length;
+            }
+
+            // Load messages
+            const messageList = document.getElementById('messageList');
+            if (messages.length > 0) {
+                messageList.innerHTML = messages.map(msg => `
+                    <div class="message-item">
+                        <h4>${msg.name} - ${msg.service}</h4>
+                        <p><strong>Email:</strong> ${msg.email}</p>
+                        <p><strong>Phone:</strong> ${msg.phone || 'Not provided'}</p>
+                        <p><strong>Type:</strong> ${msg.type || 'contact'}</p>
+                        <p><strong>Message:</strong> ${msg.message.length > 100 ? msg.message.substring(0, 100) + '...' : msg.message}</p>
+                        <div class="message-date">${new Date(msg.timestamp).toLocaleString()}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function uploadImage(projectNumber) {
+            document.getElementById('imageUpload').click();
+            // In a real application, you would handle file upload here
+            alert(`Upload functionality for project ${projectNumber} would be implemented here.`);
+        }
+
+        // Form handlers
+        document.getElementById('heroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Save hero content
+            const heroData = {
+                title: this.heroTitle.value,
+                subtitle: this.heroSubtitle.value,
+                titleRu: this.heroTitleRu.value,
+                subtitleRu: this.heroSubtitleRu.value
+            };
+            localStorage.setItem('heroContent', JSON.stringify(heroData));
+            alert('Hero content updated!');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Save contact info
+            const contactData = {
+                phone: this.contactPhone.value,
+                email: this.contactEmail.value,
+                hours: this.contactHours.value
+            };
+            localStorage.setItem('contactInfo', JSON.stringify(contactData));
+            alert('Contact info updated!');
+        });
+
+        document.getElementById('analyticsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Update Google Analytics ID
+            const gaId = this.gaId.value;
+            localStorage.setItem('gaId', gaId);
+            alert('Google Analytics ID updated! Refresh the main site to apply changes.');
+        });
+
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Save EmailJS settings
+            const emailData = {
+                serviceId: this.emailjsService.value,
+                templateId: this.emailjsTemplate.value,
+                publicKey: this.emailjsPublic.value
+            };
+            localStorage.setItem('emailjsSettings', JSON.stringify(emailData));
+            alert('Email settings updated!');
+        });
+
+        // Check if already authenticated
+        if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+            isAuthenticated = true;
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            loadAdminData();
+        }
+    </script>
+</body>
+</html>
